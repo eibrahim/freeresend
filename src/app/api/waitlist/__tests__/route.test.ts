@@ -3,6 +3,8 @@
  * @jest-environment node
  */
 
+import jwt from 'jsonwebtoken';
+import { NextRequest } from 'next/server';
 import { z } from 'zod';
 
 // Mock the database module
@@ -13,6 +15,15 @@ jest.mock('../../../../lib/database', () => ({
   getWaitlistAnalytics: jest.fn(),
   exportWaitlistSignups: jest.fn(),
 }));
+
+// Mock the notifications module
+jest.mock('../../../../lib/notifications', () => ({
+  sendWaitlistNotification: jest.fn(),
+  sendWelcomeEmail: jest.fn(),
+}));
+
+// nanoid ships only as ESM, which next/jest does not transform
+jest.mock('nanoid', () => ({ nanoid: jest.fn() }));
 
 import {
   createWaitlistSignup,
@@ -245,6 +256,130 @@ describe('Waitlist API Logic', () => {
       
       expect(exportData).toEqual(mockExportData);
       expect(exportData[0].email).toBe('user1@example.com');
+    });
+  });
+});
+
+describe('Waitlist API Routes', () => {
+  const secret = 'test-secret';
+  const adminEmail = 'admin@example.com';
+  const signup = {
+    id: '1',
+    email: 'user1@example.com',
+    created_at: '2024-01-01T00:00:00Z',
+    updated_at: '2024-01-01T00:00:00Z',
+  };
+
+  let waitlistRoute: typeof import('../route');
+  let exportRoute: typeof import('../export/route');
+
+  const signToken = (email?: string, key = secret) => jwt.sign({ id: '1', email }, key);
+
+  beforeAll(async () => {
+    // lib/auth reads the secret when it is first imported
+    process.env.NEXTAUTH_SECRET = secret;
+    waitlistRoute = await import('../route');
+    exportRoute = await import('../export/route');
+  });
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    process.env.ADMIN_EMAIL = adminEmail;
+    mockGetAllWaitlistSignups.mockResolvedValue([signup]);
+    mockExportWaitlistSignups.mockResolvedValue([signup]);
+    mockGetWaitlistAnalytics.mockResolvedValue({
+      total_signups: 1,
+      signups_today: 0,
+      signups_this_week: 0,
+      signups_this_month: 0,
+      avg_estimated_volume: 0,
+      top_referral_sources: [],
+      top_utm_sources: [],
+    });
+  });
+
+  afterAll(() => {
+    delete process.env.ADMIN_EMAIL;
+    delete process.env.NEXTAUTH_SECRET;
+  });
+
+  describe.each([
+    ['/api/waitlist', (req: NextRequest) => waitlistRoute.GET(req)],
+    ['/api/waitlist/export', (req: NextRequest) => exportRoute.GET(req)],
+  ])('GET %s', (path, handler) => {
+    const get = (token?: string) =>
+      handler(
+        new NextRequest(`http://localhost${path}`, {
+          headers: token ? { authorization: `Bearer ${token}` } : {},
+        })
+      );
+
+    const expectNoDatabaseCalls = () => {
+      expect(mockGetWaitlistAnalytics).not.toHaveBeenCalled();
+      expect(mockGetAllWaitlistSignups).not.toHaveBeenCalled();
+      expect(mockExportWaitlistSignups).not.toHaveBeenCalled();
+    };
+
+    it('should return 401 without an authorization header', async () => {
+      const response = await get();
+
+      expect(response.status).toBe(401);
+      expectNoDatabaseCalls();
+    });
+
+    it('should return 401 for a token signed with another key', async () => {
+      const response = await get(signToken(adminEmail, 'another-secret'));
+
+      expect(response.status).toBe(401);
+      expectNoDatabaseCalls();
+    });
+
+    it('should return 403 for another account', async () => {
+      const response = await get(signToken('user@example.com'));
+
+      expect(response.status).toBe(403);
+      expect(await response.json()).toEqual({ error: 'Admin access required' });
+      expectNoDatabaseCalls();
+    });
+
+    it.each([
+      ['unset', undefined],
+      ['empty', ''],
+    ])('should return 403 for every account when ADMIN_EMAIL is %s', async (_state, value) => {
+      delete process.env.ADMIN_EMAIL;
+      if (value !== undefined) process.env.ADMIN_EMAIL = value;
+
+      for (const email of [adminEmail, value]) {
+        const response = await get(signToken(email));
+        expect(response.status).toBe(403);
+      }
+      expectNoDatabaseCalls();
+    });
+
+    it('should return the signups for the admin account', async () => {
+      const response = await get(signToken(adminEmail));
+
+      expect(response.status).toBe(200);
+      expect(await response.text()).toContain(signup.email);
+    });
+  });
+
+  describe('POST /api/waitlist', () => {
+    it('should create a signup without a token', async () => {
+      mockGetWaitlistSignupByEmail.mockResolvedValue(null);
+      mockCreateWaitlistSignup.mockResolvedValue(signup);
+
+      const response = await waitlistRoute.POST(
+        new NextRequest('http://localhost/api/waitlist', {
+          method: 'POST',
+          body: JSON.stringify({ email: signup.email }),
+        })
+      );
+
+      expect(response.status).toBe(201);
+      expect(mockCreateWaitlistSignup).toHaveBeenCalledWith(
+        expect.objectContaining({ email: signup.email })
+      );
     });
   });
 });

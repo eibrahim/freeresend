@@ -1,6 +1,6 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { exportWaitlistSignups, type WaitlistSignup } from "@/lib/database";
-import { handleError } from "@/lib/middleware";
+import { handleError, withAdmin } from "@/lib/middleware";
 
 // Convert waitlist signups to CSV format
 function convertToCSV(signups: WaitlistSignup[]): string {
@@ -43,7 +43,7 @@ function convertToCSV(signups: WaitlistSignup[]): string {
 }
 
 // GET /api/waitlist/export - Export waitlist as CSV (admin only)
-export async function GET() {
+async function handleGet(): Promise<NextResponse> {
   try {
     // Get all waitlist signups
     const signups = await exportWaitlistSignups();
@@ -69,6 +69,10 @@ export async function GET() {
   } catch (error) {
     return handleError(error);
   }
+}
+
+export async function GET(req: NextRequest) {
+  return withAdmin(handleGet)(req);
 }
 
 // Handle OPTIONS for CORS

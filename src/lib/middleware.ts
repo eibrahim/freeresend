@@ -45,6 +45,23 @@ export function withAuth<T = Record<string, string>>(
   };
 }
 
+export function withAdmin<T = Record<string, string>>(
+  handler: (req: AuthenticatedRequest, context?: RouteContext<T>) => Promise<NextResponse>
+) {
+  return withAuth<T>(async (req, context) => {
+    const adminEmail = process.env.ADMIN_EMAIL;
+
+    if (!adminEmail || req.user?.email !== adminEmail) {
+      return NextResponse.json(
+        { error: "Admin access required" },
+        { status: 403 }
+      );
+    }
+
+    return handler(req, context);
+  });
+}
+
 export function withApiKey<T = Record<string, string>>(
   handler: (req: AuthenticatedRequest, context?: RouteContext<T>) => Promise<NextResponse>
 ) {
