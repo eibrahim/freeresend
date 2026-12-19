@@ -344,8 +344,9 @@ describe("WaitlistSignup Component", () => {
       );
     });
 
-    it("tracks the form view once", async () => {
-      render(<WaitlistSignup trackingContext="pricing-page" />);
+    it("tracks the form view once, even when the volume changes", async () => {
+      const { rerender } = render(<WaitlistSignup trackingContext="pricing-page" estimatedVolume={1000} />);
+      rerender(<WaitlistSignup trackingContext="pricing-page" estimatedVolume={2000} />);
       await new Promise((resolve) => setTimeout(resolve, 50));
 
       const views = mockGtag.mock.calls.filter(([, name]) => name === "waitlist_form_viewed");

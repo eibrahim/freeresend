@@ -106,14 +106,15 @@ export default function WaitlistSignup({
     }
   }, [utmParams]);
 
-  // Track form view for analytics
+  // Track the form view once per mounted form; the pricing page changes estimatedVolume as people type
   useEffect(() => {
     trackEvent("waitlist_form_viewed", {
       context: trackingContext,
       has_estimated_volume: !!estimatedVolume,
       compact_mode: compact,
     });
-  }, [trackingContext, estimatedVolume, compact, trackEvent]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Real-time email validation with debouncing
   useEffect(() => {
