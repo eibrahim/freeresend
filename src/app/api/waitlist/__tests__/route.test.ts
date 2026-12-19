@@ -377,6 +377,14 @@ describe('Waitlist API Routes', () => {
           utm_medium: 'a "quoted", value',
           utm_campaign: '\tTab',
         },
+        {
+          ...signup,
+          current_provider: '\uFF1D1+1',
+          referral_source: '\uFF0B1',
+          user_agent: '\uFF0D1',
+          utm_source: '\uFF20SUM(A1)',
+          utm_medium: '\n=1+1',
+        },
       ] as never);
 
       const response = await exportRoute.GET(
@@ -384,7 +392,8 @@ describe('Waitlist API Routes', () => {
           headers: { authorization: `Bearer ${signToken(adminEmail)}` },
         })
       );
-      const row = (await response.text()).split('\n')[1];
+      const text = await response.text();
+      const row = text.split('\n')[1];
 
       // Exactly 12 quoted cells: no value breaks out of its quotes.
       expect(row).toMatch(/^("(?:[^"]|"")*",){11}"(?:[^"]|"")*"$/);
@@ -395,6 +404,10 @@ describe('Waitlist API Routes', () => {
       expect(row).toContain(`"a ""quoted"", value"`);
       expect(row).toContain(`"'\tTab"`);
       expect(row).toContain(`"5000"`);
+      // Full-width signs and a leading line break are covered too.
+      for (const cell of ['\uFF1D1+1', '\uFF0B1', '\uFF0D1', '\uFF20SUM(A1)', '\n=1+1']) {
+        expect(text).toContain(`"'${cell}"`);
+      }
     });
   });
 

@@ -2,11 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { exportWaitlistSignups, type WaitlistSignup } from "@/lib/database";
 import { handleError, withAdmin } from "@/lib/middleware";
 
-// One quoted CSV cell. Text starting with = + - @ or a tab or return gets a leading apostrophe,
-// so a spreadsheet shows it instead of running it as a formula.
+// One quoted CSV cell. Text starting with = + - @ (or their full-width forms), a tab or a line break
+// gets a leading apostrophe, so a spreadsheet shows it instead of running it as a formula.
 function csvCell(value: unknown): string {
   const text = value === null || value === undefined ? "" : String(value);
-  const inert = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+  const inert = /^[=+\-@\t\r\n\uFF1D\uFF0B\uFF0D\uFF20]/.test(text) ? `'${text}` : text;
   return `"${inert.replace(/"/g, '""')}"`;
 }
 
