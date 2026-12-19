@@ -84,7 +84,8 @@ export default function WaitlistSignup({
     optimisticSubmit: false,
   });
   
-  const [utmParams, setUtmParams] = useState<UTMParams>({});
+  // Read once: a new object on every render would rebuild trackEvent and rerun the view effect without end
+  const [utmParams] = useState<UTMParams>(captureUTMParams);
 
   // Analytics tracking function
   const trackEvent = useCallback((eventName: string, properties: Record<string, unknown> = {}) => {
@@ -105,17 +106,15 @@ export default function WaitlistSignup({
     }
   }, [utmParams]);
 
-  // Capture UTM parameters on mount
+  // Track the form view once per mounted form; the pricing page changes estimatedVolume as people type
   useEffect(() => {
-    setUtmParams(captureUTMParams());
-    
-    // Track form view for analytics
     trackEvent("waitlist_form_viewed", {
       context: trackingContext,
       has_estimated_volume: !!estimatedVolume,
       compact_mode: compact,
     });
-  }, [trackingContext, estimatedVolume, compact, trackEvent]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Real-time email validation with debouncing
   useEffect(() => {

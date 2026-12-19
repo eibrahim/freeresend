@@ -40,7 +40,7 @@ ADMIN_PASSWORD=secure-password
 
 # Optional Variables
 DO_API_TOKEN=dop_v1_...
-WEBHOOK_URL=https://your-domain.vercel.app/api/webhooks/ses
+SES_WEBHOOK_TOKEN=a-long-random-string  # SNS subscription URL: https://your-domain.vercel.app/api/webhooks/ses?token=<this value>
 ```
 
 ### 3. Deploy to Vercel

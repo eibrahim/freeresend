@@ -12,6 +12,29 @@ export default function Dashboard() {
   const { user, logout } = useAuth();
   const [activeTab, setActiveTab] = useState<Tab>("domains");
 
+  // The export needs the sign-in token in a header, so a plain link cannot open it.
+  const downloadWaitlist = async () => {
+    try {
+      const response = await fetch("/api/waitlist/export", {
+        headers: { Authorization: `Bearer ${localStorage.getItem("auth_token")}` },
+      });
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.error || "Failed to download the waitlist");
+      }
+      const url = URL.createObjectURL(await response.blob());
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "waitlist.csv";
+      link.click();
+      // Safari can drop the download if the address is revoked at once
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch (error: unknown) {
+      const errorObj = error as { message?: string };
+      alert(errorObj.message || "Failed to download the waitlist");
+    }
+  };
+
   const tabs = [
     {
       id: "domains" as Tab,
@@ -44,6 +67,12 @@ export default function Dashboard() {
             </div>
             <div className="flex items-center space-x-4">
               <span className="text-gray-700">Welcome, {user?.email}</span>
+              <button
+                onClick={downloadWaitlist}
+                className="text-gray-500 hover:text-gray-700 text-sm font-medium"
+              >
+                Download waitlist
+              </button>
               <button
                 onClick={logout}
                 className="text-gray-500 hover:text-gray-700 text-sm font-medium"

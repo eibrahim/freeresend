@@ -74,6 +74,9 @@ DO_API_TOKEN=your-digitalocean-api-token
 # Application Configuration
 ADMIN_EMAIL=admin@yourdomain.com
 ADMIN_PASSWORD=your-secure-admin-password
+
+# SES webhook (optional): subscribe SNS to /api/webhooks/ses?token=<this value>
+SES_WEBHOOK_TOKEN=a-long-random-string
 ```
 
 3. **Set up the database:**
@@ -205,7 +208,7 @@ const response = await fetch("https://your-freeresend-domain.com/api/emails", {
 
 ### Webhooks
 
-- `POST /api/webhooks/ses` - SES webhook endpoint
+- `POST /api/webhooks/ses?token=<SES_WEBHOOK_TOKEN>` - SES webhook endpoint for an SNS subscription; refused while `SES_WEBHOOK_TOKEN` is not set
 
 ## Domain Setup Process
 
