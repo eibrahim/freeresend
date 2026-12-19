@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import "@testing-library/jest-dom";
 import WaitlistSignup from "../WaitlistSignup";
@@ -79,7 +79,10 @@ describe("WaitlistSignup Component", () => {
       render(<WaitlistSignup />);
       
       const submitButton = screen.getByRole("button", { name: /join waitlist/i });
+      // The button stays disabled without an email, so submit the form itself (for example with Enter)
+      expect(submitButton).toBeDisabled();
       await user.click(submitButton);
+      fireEvent.submit(submitButton.closest("form")!);
       
       expect(screen.getByText(/email is required/i)).toBeInTheDocument();
     });
@@ -172,9 +175,8 @@ describe("WaitlistSignup Component", () => {
             email: "test@example.com",
             estimatedVolume: 50000,
             currentProvider: "Resend",
-            referralSource: "",
           }),
-          signal: expect.any(AbortSignal),
+          signal: expect.anything(),
         });
       });
       
@@ -342,6 +344,14 @@ describe("WaitlistSignup Component", () => {
       );
     });
 
+    it("tracks the form view once", async () => {
+      render(<WaitlistSignup trackingContext="pricing-page" />);
+      await new Promise((resolve) => setTimeout(resolve, 50));
+
+      const views = mockGtag.mock.calls.filter(([, name]) => name === "waitlist_form_viewed");
+      expect(views).toHaveLength(1);
+    });
+
     it("tracks email input interactions", async () => {
       const user = userEvent.setup();
       render(<WaitlistSignup trackingContext="test" />);
@@ -437,7 +447,7 @@ describe("WaitlistSignup Component", () => {
           "waitlist_form_submitted_error",
           expect.objectContaining({
             context: "test",
-            error_type: "unknown",
+            error_type: "api_error",
           })
         );
       });

@@ -84,7 +84,8 @@ export default function WaitlistSignup({
     optimisticSubmit: false,
   });
   
-  const [utmParams, setUtmParams] = useState<UTMParams>({});
+  // Read once: a new object on every render would rebuild trackEvent and rerun the view effect without end
+  const [utmParams] = useState<UTMParams>(captureUTMParams);
 
   // Analytics tracking function
   const trackEvent = useCallback((eventName: string, properties: Record<string, unknown> = {}) => {
@@ -105,11 +106,8 @@ export default function WaitlistSignup({
     }
   }, [utmParams]);
 
-  // Capture UTM parameters on mount
+  // Track form view for analytics
   useEffect(() => {
-    setUtmParams(captureUTMParams());
-    
-    // Track form view for analytics
     trackEvent("waitlist_form_viewed", {
       context: trackingContext,
       has_estimated_volume: !!estimatedVolume,
