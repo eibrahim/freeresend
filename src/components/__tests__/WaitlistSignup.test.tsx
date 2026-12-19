@@ -345,12 +345,23 @@ describe("WaitlistSignup Component", () => {
     });
 
     it("tracks the form view once, even when the volume changes", async () => {
-      const { rerender } = render(<WaitlistSignup trackingContext="pricing-page" estimatedVolume={1000} />);
-      rerender(<WaitlistSignup trackingContext="pricing-page" estimatedVolume={2000} />);
+      const utm: Record<string, string> = { utm_source: "google", utm_medium: "cpc", utm_campaign: "launch" };
+      mockURLSearchParams.mockImplementation(() => ({ get: (key: string) => utm[key] ?? null }));
+
+      const { rerender } = render(<WaitlistSignup trackingContext="pricing-page" estimatedVolume={1000} compact />);
+      rerender(<WaitlistSignup trackingContext="pricing-page" estimatedVolume={2000} compact />);
       await new Promise((resolve) => setTimeout(resolve, 50));
 
       const views = mockGtag.mock.calls.filter(([, name]) => name === "waitlist_form_viewed");
       expect(views).toHaveLength(1);
+      expect(views[0][2]).toMatchObject({
+        context: "pricing-page",
+        has_estimated_volume: true,
+        compact_mode: true,
+        utmSource: "google",
+        utmMedium: "cpc",
+        utmCampaign: "launch",
+      });
     });
 
     it("tracks email input interactions", async () => {

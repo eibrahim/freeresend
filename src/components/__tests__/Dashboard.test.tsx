@@ -22,7 +22,8 @@ describe("Dashboard waitlist download", () => {
   });
 
   it("downloads the CSV with the signed-in token", async () => {
-    global.fetch = jest.fn().mockResolvedValue({ ok: true, blob: async () => new Blob(["a,b"]) });
+    const blob = new Blob(["a,b"]);
+    global.fetch = jest.fn().mockResolvedValue({ ok: true, blob: async () => blob });
 
     render(<Dashboard />);
     fireEvent.click(screen.getByRole("button", { name: "Download waitlist" }));
@@ -31,6 +32,10 @@ describe("Dashboard waitlist download", () => {
     expect(global.fetch).toHaveBeenCalledWith("/api/waitlist/export", {
       headers: { Authorization: "Bearer token-1" },
     });
+    expect(URL.createObjectURL).toHaveBeenCalledWith(blob);
+    const link = click.mock.contexts[0] as HTMLAnchorElement;
+    expect(link.href).toBe("blob:waitlist");
+    expect(link.download).toBe("waitlist.csv");
     expect(window.alert).not.toHaveBeenCalled();
   });
 
