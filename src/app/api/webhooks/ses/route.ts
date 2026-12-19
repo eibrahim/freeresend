@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { query } from "@/lib/database";
+import { timingSafeEqual } from "crypto";
 
 interface SESMessage {
   eventType: "send" | "delivery" | "bounce" | "complaint" | "reject";
@@ -150,6 +151,13 @@ async function processSESEvent(message: SESMessage) {
   }
 }
 
+// SNS posts to this route's address with ?token=<SES_WEBHOOK_TOKEN>. With no token set, every post is refused.
+function hasWebhookToken(request: NextRequest): boolean {
+  const expected = Buffer.from(process.env.SES_WEBHOOK_TOKEN || "");
+  const given = Buffer.from(request.nextUrl.searchParams.get("token") || "");
+  return expected.length > 0 && given.length === expected.length && timingSafeEqual(given, expected);
+}
+
 function cors(response: NextResponse) {
   response.headers.set("Access-Control-Allow-Origin", "*");
   response.headers.set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
@@ -161,6 +169,10 @@ export async function POST(request: NextRequest) {
   // Handle CORS preflight
   if (request.method === "OPTIONS") {
     return cors(new NextResponse(null, { status: 200 }));
+  }
+
+  if (!hasWebhookToken(request)) {
+    return cors(NextResponse.json({ error: "Unauthorized" }, { status: 401 }));
   }
 
   try {
