@@ -2,6 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { exportWaitlistSignups, type WaitlistSignup } from "@/lib/database";
 import { handleError, withAdmin } from "@/lib/middleware";
 
+// One quoted CSV cell. Text starting with = + - @ or a tab or return gets a leading apostrophe,
+// so a spreadsheet shows it instead of running it as a formula.
+function csvCell(value: unknown): string {
+  const text = value === null || value === undefined ? "" : String(value);
+  const inert = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+  return `"${inert.replace(/"/g, '""')}"`;
+}
+
 // Convert waitlist signups to CSV format
 function convertToCSV(signups: WaitlistSignup[]): string {
   const headers = [
@@ -24,18 +32,20 @@ function convertToCSV(signups: WaitlistSignup[]): string {
     ...signups.map((signup) =>
       [
         signup.id,
-        `"${signup.email}"`,
-        signup.estimated_volume || "",
-        signup.current_provider ? `"${signup.current_provider}"` : "",
-        signup.referral_source ? `"${signup.referral_source}"` : "",
-        signup.user_agent ? `"${signup.user_agent.replace(/"/g, '""')}"` : "",
-        signup.ip_address || "",
-        signup.utm_source ? `"${signup.utm_source}"` : "",
-        signup.utm_medium ? `"${signup.utm_medium}"` : "",
-        signup.utm_campaign ? `"${signup.utm_campaign}"` : "",
+        signup.email,
+        signup.estimated_volume,
+        signup.current_provider,
+        signup.referral_source,
+        signup.user_agent,
+        signup.ip_address,
+        signup.utm_source,
+        signup.utm_medium,
+        signup.utm_campaign,
         signup.created_at,
         signup.updated_at,
-      ].join(",")
+      ]
+        .map(csvCell)
+        .join(",")
     ),
   ];
 

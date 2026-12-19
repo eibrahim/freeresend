@@ -364,6 +364,40 @@ describe('Waitlist API Routes', () => {
     });
   });
 
+  describe('GET /api/waitlist/export cells', () => {
+    it('quotes every cell and keeps text a spreadsheet would run as a formula inert', async () => {
+      mockExportWaitlistSignups.mockResolvedValue([
+        {
+          ...signup,
+          estimated_volume: 5000,
+          current_provider: '=HYPERLINK("http://x","y")',
+          referral_source: '+1+2',
+          user_agent: '-2+3',
+          utm_source: '@SUM(A1)',
+          utm_medium: 'a "quoted", value',
+          utm_campaign: '\tTab',
+        },
+      ] as never);
+
+      const response = await exportRoute.GET(
+        new NextRequest('http://localhost/api/waitlist/export', {
+          headers: { authorization: `Bearer ${signToken(adminEmail)}` },
+        })
+      );
+      const row = (await response.text()).split('\n')[1];
+
+      // Exactly 12 quoted cells: no value breaks out of its quotes.
+      expect(row).toMatch(/^("(?:[^"]|"")*",){11}"(?:[^"]|"")*"$/);
+      expect(row).toContain(`"'=HYPERLINK(""http://x"",""y"")"`);
+      expect(row).toContain(`"'+1+2"`);
+      expect(row).toContain(`"'-2+3"`);
+      expect(row).toContain(`"'@SUM(A1)"`);
+      expect(row).toContain(`"a ""quoted"", value"`);
+      expect(row).toContain(`"'\tTab"`);
+      expect(row).toContain(`"5000"`);
+    });
+  });
+
   describe('POST /api/waitlist', () => {
     it('should create a signup without a token', async () => {
       mockGetWaitlistSignupByEmail.mockResolvedValue(null);
