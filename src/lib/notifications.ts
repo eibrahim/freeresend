@@ -196,9 +196,6 @@ export async function sendWelcomeEmail(email: string, signupId: string): Promise
         .highlight { background: #dbeafe; color: #1d4ed8; padding: 3px 8px; border-radius: 4px; font-weight: 500; }
         .footer { background: #f1f5f9; padding: 20px; text-align: center; color: #64748b; font-size: 14px; }
         .cta { background: #3b82f6; color: white; padding: 14px 28px; border-radius: 6px; text-decoration: none; display: inline-block; margin: 20px 0; font-weight: 500; }
-        .benefits { background: #f8fafc; padding: 25px; border-radius: 8px; margin: 25px 0; }
-        .benefit-item { display: flex; align-items: flex-start; margin: 15px 0; }
-        .benefit-icon { background: #dbeafe; color: #1d4ed8; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px; font-size: 14px; flex-shrink: 0; }
       </style>
     </head>
     <body>
@@ -211,41 +208,9 @@ export async function sendWelcomeEmail(email: string, signupId: string): Promise
         <div class="content">
           <p>Hi there!</p>
           
-          <p>Thanks for joining the <span class="highlight">FreeResend hosted version waitlist</span>! You're now in line to be among the first to experience our fully managed email service.</p>
+          <p>Thanks for joining the <span class="highlight">FreeResend hosted version waitlist</span>! The hosted version is not available yet.</p>
 
-          <div class="benefits">
-            <h3 style="margin: 0 0 20px 0; color: #1e293b;">What you can expect:</h3>
-            
-            <div class="benefit-item">
-              <div class="benefit-icon">💰</div>
-              <div>
-                <strong>50-85% cost savings</strong> compared to premium email services like Resend
-              </div>
-            </div>
-            
-            <div class="benefit-item">
-              <div class="benefit-icon">🔧</div>
-              <div>
-                <strong>Zero maintenance</strong> - we handle all the infrastructure for you
-              </div>
-            </div>
-            
-            <div class="benefit-item">
-              <div class="benefit-icon">🔄</div>
-              <div>
-                <strong>Drop-in compatibility</strong> with Resend API - just change one environment variable
-              </div>
-            </div>
-            
-            <div class="benefit-item">
-              <div class="benefit-icon">⚡</div>
-              <div>
-                <strong>Lightning fast setup</strong> - from signup to sending emails in under 60 seconds
-              </div>
-            </div>
-          </div>
-
-          <p>We'll notify you as soon as the hosted version becomes available. In the meantime, you can:</p>
+          <p>We'll notify you if it opens. In the meantime, you can:</p>
           
           <ul>
             <li>Try the <strong>self-hosted version</strong> on GitHub (it's open source!)</li>
@@ -279,15 +244,9 @@ export async function sendWelcomeEmail(email: string, signupId: string): Promise
 
 Hi there!
 
-Thanks for joining the FreeResend hosted version waitlist! You're now in line to be among the first to experience our fully managed email service.
+Thanks for joining the FreeResend hosted version waitlist! The hosted version is not available yet.
 
-What you can expect:
-• 50-85% cost savings compared to premium email services
-• Zero maintenance - we handle all the infrastructure
-• Drop-in compatibility with Resend API
-• Lightning fast setup - from signup to sending in under 60 seconds
-
-We'll notify you as soon as the hosted version becomes available.
+We'll notify you if it opens.
 
 In the meantime, you can try the self-hosted version on GitHub:
 https://github.com/eibrahim/freeresend

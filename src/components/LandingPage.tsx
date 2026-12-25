@@ -189,34 +189,18 @@ export default function LandingPage() {
           <div className="bg-gradient-to-r from-green-50 to-blue-50 border border-green-200 rounded-lg p-6 mb-12 max-w-4xl mx-auto">
             <div className="text-center">
               <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                🚀 Hosted Version Coming Soon
+                Hosted Version: Not Available Yet
               </h3>
               <p className="text-gray-600 mb-4">
-                Skip the setup and let us handle the infrastructure. Same great savings, zero maintenance.
+                FreeResend is self-hosted. Leave your email and we will tell you if a hosted version opens.
               </p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-                <div className="bg-white rounded-lg p-4 border border-gray-100">
-                  <div className="font-semibold text-green-600">50-85% Savings</div>
-                  <div className="text-gray-500">vs. premium services</div>
-                </div>
-                <div className="bg-white rounded-lg p-4 border border-gray-100">
-                  <div className="font-semibold text-blue-600">Fully Managed</div>
-                  <div className="text-gray-500">No server maintenance</div>
-                </div>
-                <div className="bg-white rounded-lg p-4 border border-gray-100">
-                  <div className="font-semibold text-purple-600">API Compatible</div>
-                  <div className="text-gray-500">Drop-in Resend replacement</div>
-                </div>
-              </div>
-              <div className="mt-4">
-                <Link
-                  href="/pricing"
-                  className="inline-flex items-center space-x-2 text-blue-600 hover:text-blue-700 font-medium"
-                >
-                  <span>Calculate your savings</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
+              <Link
+                href="/pricing"
+                className="inline-flex items-center space-x-2 text-blue-600 hover:text-blue-700 font-medium"
+              >
+                <span>Join the waitlist</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
 
@@ -348,19 +332,6 @@ export default function LandingPage() {
                 100% API compatibility with Resend. Zero code changes required -
                 just update your environment variable.
               </p>
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm">
-                <div className="font-semibold text-blue-800 mb-1">Hosted Version:</div>
-                <div className="text-blue-700">
-                  Same compatibility, zero maintenance. Join the waitlist for early access.
-                </div>
-                <Link
-                  href="/pricing"
-                  className="inline-flex items-center space-x-1 text-blue-600 hover:text-blue-700 font-medium mt-2"
-                >
-                  <span>Learn about pricing</span>
-                  <ArrowRight className="h-3 w-3" />
-                </Link>
-              </div>
             </div>
 
             <div className="text-center group">
@@ -374,19 +345,6 @@ export default function LandingPage() {
                 Auto-creates DNS records with Digital Ocean. From domain to
                 sending emails in under 60 seconds.
               </p>
-              <div className="bg-purple-50 border border-purple-200 rounded-lg p-4 text-sm">
-                <div className="font-semibold text-purple-800 mb-1">Even Faster:</div>
-                <div className="text-purple-700">
-                  Hosted version = instant setup. No servers, no configuration.
-                </div>
-                <Link
-                  href="/pricing"
-                  className="inline-flex items-center space-x-1 text-purple-600 hover:text-purple-700 font-medium mt-2"
-                >
-                  <span>See hosted pricing</span>
-                  <ArrowRight className="h-3 w-3" />
-                </Link>
-              </div>
             </div>
           </div>
         </div>
@@ -547,7 +505,7 @@ export default function LandingPage() {
             Ready to Take Control of Your Email Infrastructure?
           </h3>
           <p className="text-xl text-blue-100 mb-8">
-            Join developers already saving money with FreeResend
+            Open source, MIT licensed and self-hosted
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
