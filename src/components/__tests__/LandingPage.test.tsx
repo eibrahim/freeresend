@@ -22,11 +22,11 @@ describe('LandingPage', () => {
     // Check for "See Pricing" button in hero
     expect(screen.getByRole('link', { name: /see pricing/i })).toBeInTheDocument();
     
-    // Check for hosted version teaser
-    expect(screen.getByText(/hosted version coming soon/i)).toBeInTheDocument();
-    expect(screen.getByText(/50-85% savings/i)).toBeInTheDocument();
-    expect(screen.getByText(/fully managed/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/api compatible/i)).toHaveLength(2); // One in hero, one in benefits
+    // The hosted version is labelled as not available, with no feature list
+    expect(screen.getByText(/hosted version: not available yet/i)).toBeInTheDocument();
+    expect(screen.queryByText(/50-85% savings/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/fully managed/i)).not.toBeInTheDocument();
+    expect(screen.getAllByText(/api compatible/i)).toHaveLength(1); // In the hero
   });
 
   it('renders enhanced benefits section with pricing focus', () => {
@@ -36,9 +36,9 @@ describe('LandingPage', () => {
     expect(screen.getByText(/quick example:/i)).toBeInTheDocument();
     expect(screen.getByText(/100k emails\/month/i)).toBeInTheDocument();
     
-    // Check for hosted version messaging in benefits
-    expect(screen.getByText(/hosted version:/i)).toBeInTheDocument();
-    expect(screen.getByText(/even faster:/i)).toBeInTheDocument();
+    // The benefits promise nothing for the hosted version
+    expect(screen.queryByText(/even faster:/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/see hosted pricing/i)).not.toBeInTheDocument();
     
     // Check for multiple "Calculate your savings" links
     const savingsLinks = screen.getAllByText(/calculate your savings/i);

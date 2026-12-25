@@ -3,7 +3,7 @@
  */
 
 import React from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
 import PricingCalculator from '../PricingCalculator';
@@ -69,31 +69,28 @@ describe('PricingCalculator', () => {
   it('renders with all pricing options', () => {
     render(<PricingCalculator />);
     
-    // Check that all four cost cards are present
+    // Check that all three cost cards are present
     expect(screen.getByText('Resend')).toBeInTheDocument();
     expect(screen.getByText('Self-Hosted')).toBeInTheDocument();
-    expect(screen.getByText('Hosted')).toBeInTheDocument();
-    expect(screen.getByText('Best Savings')).toBeInTheDocument();
-    
-    // Check hosted pricing details section
-    expect(screen.getByText(/Hosted Version:/)).toBeInTheDocument();
+    expect(screen.getByText('Savings')).toBeInTheDocument();
   });
 
-  it('shows hosted pricing tiers correctly', () => {
+  it('shows no price, features or recommendation for the hosted version', () => {
     render(<PricingCalculator />);
     
-    // Should show hosted pricing details section
-    expect(screen.getByText(/Hosted Version:/)).toBeInTheDocument();
-    expect(screen.getByText('Pricing Breakdown')).toBeInTheDocument();
-    expect(screen.getByText('Features')).toBeInTheDocument();
+    expect(screen.getByText('Hosted Version: Not Available Yet')).toBeInTheDocument();
+    expect(screen.queryByText('Hosted')).not.toBeInTheDocument();
+    expect(screen.queryByText('Pricing Breakdown')).not.toBeInTheDocument();
+    expect(screen.queryByText('Features')).not.toBeInTheDocument();
+    expect(screen.queryByText('Recommended')).not.toBeInTheDocument();
   });
 
   it('displays waitlist signup by default', () => {
     render(<PricingCalculator />);
     
     // Should show waitlist signup section
-    expect(screen.getByText('Get Early Access to Hosted Version')).toBeInTheDocument();
-    expect(screen.getByText('Join the waitlist and be the first to know when it launches')).toBeInTheDocument();
+    expect(screen.getByTestId('waitlist-signup')).toBeInTheDocument();
+    expect(screen.getByText('FreeResend is self-hosted. Leave your email and we will tell you if a hosted version opens.')).toBeInTheDocument();
   });
 
   it('can be rendered in embeddable mode', () => {
@@ -102,37 +99,32 @@ describe('PricingCalculator', () => {
     // Should still show the cost cards
     expect(screen.getByText('Resend')).toBeInTheDocument();
     expect(screen.getByText('Self-Hosted')).toBeInTheDocument();
-    expect(screen.getByText('Hosted')).toBeInTheDocument();
     
     // Should not show waitlist signup in embeddable mode
-    expect(screen.queryByText('Get Early Access to Hosted Version')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('waitlist-signup')).not.toBeInTheDocument();
   });
 
   it('can hide waitlist signup', () => {
     render(<PricingCalculator showWaitlist={false} />);
     
-    // Should not show waitlist signup
-    expect(screen.queryByText('Get Early Access to Hosted Version')).not.toBeInTheDocument();
-    
-    // Should show coming soon message instead
-    expect(screen.getByText('Coming Soon:')).toBeInTheDocument();
+    // Should show neither the waitlist signup nor the hosted version
+    expect(screen.queryByTestId('waitlist-signup')).not.toBeInTheDocument();
+    expect(screen.queryByText(/hosted version/i)).not.toBeInTheDocument();
   });
 
-  it('handles waitlist success state', async () => {
+  it('tracks a waitlist signup from the calculator', async () => {
     const user = userEvent.setup();
+    window.gtag = jest.fn();
     render(<PricingCalculator />);
     
-    // Initially should not show success state
-    expect(screen.queryByText('On Waitlist ✓')).not.toBeInTheDocument();
-    
     // Click the mock submit button to trigger success
-    const submitButton = screen.getByTestId('waitlist-submit');
-    await user.click(submitButton);
+    await user.click(screen.getByTestId('waitlist-submit'));
     
-    // Hosted card should show waitlist success indicator
-    await waitFor(() => {
-      expect(screen.getByText('On Waitlist ✓')).toBeInTheDocument();
-      expect(screen.getByText("You're on the waitlist! We'll notify you when it's ready.")).toBeInTheDocument();
+    expect(window.gtag).toHaveBeenCalledWith('event', 'waitlist_signup_from_calculator', {
+      volume: 50000,
+      self_hosted_cost: 30,
+      resend_cost: 20,
     });
+    delete window.gtag;
   });
 });
