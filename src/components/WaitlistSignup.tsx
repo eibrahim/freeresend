@@ -302,7 +302,7 @@ export default function WaitlistSignup({
             You&apos;re on the waitlist!
           </h3>
           <p className="text-gray-600 mb-4">
-            We&apos;ll notify you when the hosted version becomes available.
+            We&apos;ll notify you if a hosted version becomes available.
           </p>
           {formState.volume && (
             <p className="text-sm text-gray-500">
@@ -323,7 +323,7 @@ export default function WaitlistSignup({
             Join the Waitlist
           </h3>
           <p className="text-gray-600">
-            Be the first to know when our hosted version launches
+            The hosted version is not available yet. We will tell you if it opens.
           </p>
         </div>
       )}
@@ -470,7 +470,7 @@ export default function WaitlistSignup({
 
       {/* Privacy Note */}
       <p className="mt-4 text-xs text-gray-500 text-center">
-        We&apos;ll only use your email to notify you about the hosted version launch.
+        We&apos;ll only use your email to notify you about a hosted version.
         No spam, unsubscribe anytime.
       </p>
     </div>

@@ -5,15 +5,11 @@
 import {
   getResendCost,
   getFreeResendCost,
-  getBestHostedTier,
-  getHostedCost,
-  getFreeResendHostedCost,
   comparePricing,
   formatUSD,
   formatPercent,
   clampVolume,
   calculateSavings,
-  HOSTED_PRICING_TIERS
 } from '../pricing-calculator';
 
 describe('getResendCost', () => {
@@ -133,139 +129,43 @@ describe('getFreeResendCost', () => {
   });
 });
 
-describe('getBestHostedTier', () => {
-  it('should always return the single hosted tier', () => {
-    expect(getBestHostedTier(1000).name).toBe('Hosted');
-    expect(getBestHostedTier(3000).name).toBe('Hosted');
-    expect(getBestHostedTier(5000).name).toBe('Hosted');
-    expect(getBestHostedTier(50000).name).toBe('Hosted');
-    expect(getBestHostedTier(1000000).name).toBe('Hosted');
-  });
-
-  it('should handle edge cases', () => {
-    expect(getBestHostedTier(0).name).toBe('Hosted');
-    expect(getBestHostedTier(-1000).name).toBe('Hosted');
-    expect(getBestHostedTier(5000000).name).toBe('Hosted');
-  });
-});
-
-describe('getHostedCost', () => {
-  it('should calculate costs correctly for the hosted tier', () => {
-    const hostedTier = HOSTED_PRICING_TIERS[0]; // Single hosted tier
-    
-    // Within free limit (≤3000 emails)
-    const result1k = getHostedCost(1000, hostedTier);
-    expect(result1k.cost).toBe(0.00);
-    expect(result1k.breakdown.baseFee).toBe(0);
-    expect(result1k.breakdown.overageEmails).toBe(0);
-    expect(result1k.breakdown.overageCost).toBe(0);
-    
-    // At the free limit
-    const result3k = getHostedCost(3000, hostedTier);
-    expect(result3k.cost).toBe(0.00);
-    expect(result3k.breakdown.baseFee).toBe(0);
-    
-    // Above free limit - flat $15 fee
-    const result5k = getHostedCost(5000, hostedTier);
-    expect(result5k.cost).toBe(15.00);
-    expect(result5k.breakdown.baseFee).toBe(15);
-    expect(result5k.breakdown.overageEmails).toBe(2000);
-    expect(result5k.breakdown.overageCost).toBe(0); // No overage cost, just flat fee
-
-    // High volume - still just $15 flat fee
-    const result100k = getHostedCost(100000, hostedTier);
-    expect(result100k.cost).toBe(15.00);
-    expect(result100k.breakdown.baseFee).toBe(15);
-    expect(result100k.breakdown.overageEmails).toBe(97000);
-    expect(result100k.breakdown.overageCost).toBe(0);
-
-    // Very high volume - still just $15 flat fee
-    const result1M = getHostedCost(1000000, hostedTier);
-    expect(result1M.cost).toBe(15.00);
-    expect(result1M.breakdown.baseFee).toBe(15);
-    expect(result1M.breakdown.overageEmails).toBe(997000);
-    expect(result1M.breakdown.overageCost).toBe(0);
-  });
-});
-
-describe('getFreeResendHostedCost', () => {
-  it('should return hosted tier costs', () => {
-    // Should use single hosted tier for all volumes
-    const result1k = getFreeResendHostedCost(1000);
-    expect(result1k.tier.name).toBe('Hosted');
-    expect(result1k.cost).toBe(0.00); // Free for ≤3000 emails
-    
-    const result3k = getFreeResendHostedCost(3000);
-    expect(result3k.tier.name).toBe('Hosted');
-    expect(result3k.cost).toBe(0.00); // Free for ≤3000 emails
-
-    const result5k = getFreeResendHostedCost(5000);
-    expect(result5k.tier.name).toBe('Hosted');
-    expect(result5k.cost).toBe(15.00); // $15 flat fee for >3000 emails
-
-    const result30k = getFreeResendHostedCost(30000);
-    expect(result30k.tier.name).toBe('Hosted');
-    expect(result30k.cost).toBe(15.00); // $15 flat fee
-
-    const result1M = getFreeResendHostedCost(1000000);
-    expect(result1M.tier.name).toBe('Hosted');
-    expect(result1M.cost).toBe(15.00); // $15 flat fee
-
-    const result1_5M = getFreeResendHostedCost(1500000);
-    expect(result1_5M.tier.name).toBe('Hosted');
-    expect(result1_5M.cost).toBe(15.00); // $15 flat fee
-  });
-});
-
 describe('comparePricing', () => {
-  it('should include hosted pricing in comparisons', () => {
+  it('should compare self-hosting with Resend', () => {
     const result = comparePricing(50000, 0.00, 0.10);
 
-    // Should include all three pricing options
     expect(result.resendCost).toBe(20);
     expect(result.freeResendCost).toBe(30.00); // $0 + $15 + $10 + $5 SES
-    expect(result.hostedCost).toBe(20.00); // $15 service fee + $5 SES
 
-    // Should calculate savings vs Resend for both options
+    // Should calculate savings vs Resend
     expect(result.savingsAbs).toBeCloseTo(-10.00, 2); // Self-hosted is more expensive
     expect(result.savingsPct).toBeCloseTo(-50.0, 1);
-    expect(result.hostedSavingsAbs).toBeCloseTo(0.00, 2); // Hosted same cost as Resend
-    expect(result.hostedSavingsPct).toBeCloseTo(0.0, 1);
-
-    // Should include hosted tier info
-    expect(result.hostedTier.name).toBe('Hosted');
   });
 
-  it('should handle cases where hosted is cheaper than Resend', () => {
-    const result = comparePricing(200000, 5.00, 0.10);
-
-    expect(result.resendCost).toBe(160);
-    expect(result.hostedCost).toBe(35.00); // $15 service fee + $20 SES
-    expect(result.hostedSavingsAbs).toBeCloseTo(125.00, 2);
-    expect(result.hostedSavingsPct).toBeCloseTo(78.1, 1);
+  it('should quote no hosted version, which is not available', () => {
+    expect(Object.keys(comparePricing(200000)).filter((key) => key.startsWith('hosted'))).toEqual([]);
+    expect(Object.keys(calculateSavings({ volume: 200000 })).filter((key) => key.startsWith('hosted'))).toEqual([]);
   });
 
   it('should match acceptance criteria exactly', () => {
-    const testCases: [number, number | null, number, number, number | null, number | null][] = [
-      // [volume, resendCost, freeResendCost, hostedCost, savingsAbs, savingsPct]
-      [1000, 0, 25.10, 0.10, null, null],                   // Free tier - no savings calc
-      [3000, 0, 25.30, 0.30, null, null],                   // Free tier - no savings calc
-      [5000, 20, 25.50, 15.50, -5.50, -27.5],              // Self-hosted more expensive
-      [50000, 20, 30.00, 20.00, -10.00, -50.0],            // Self-hosted more expensive, hosted same
-      [100000, 35, 35.00, 25.00, 0.00, 0.0],               // Self-hosted same cost, hosted cheaper
-      [200000, 160, 45.00, 35.00, 115.00, 71.9],           // Both much cheaper than Resend
-      [500000, 350, 75.00, 65.00, 275.00, 78.6],           // Both much cheaper than Resend
-      [1000000, 650, 125.00, 115.00, 525.00, 80.8],        // Both much cheaper than Resend
-      [2500000, 1050, 275.00, 265.00, 775.00, 73.8],       // Both much cheaper than Resend
-      [2500001, null, 275.00, 265.00, null, null],         // Contact sales - no savings
+    const testCases: [number, number | null, number, number | null, number | null][] = [
+      // [volume, resendCost, freeResendCost, savingsAbs, savingsPct]
+      [1000, 0, 25.10, null, null],                   // Free tier - no savings calc
+      [3000, 0, 25.30, null, null],                   // Free tier - no savings calc
+      [5000, 20, 25.50, -5.50, -27.5],              // Self-hosted more expensive
+      [50000, 20, 30.00, -10.00, -50.0],            // Self-hosted more expensive
+      [100000, 35, 35.00, 0.00, 0.0],               // Self-hosted same cost
+      [200000, 160, 45.00, 115.00, 71.9],           // Much cheaper than Resend
+      [500000, 350, 75.00, 275.00, 78.6],           // Much cheaper than Resend
+      [1000000, 650, 125.00, 525.00, 80.8],        // Much cheaper than Resend
+      [2500000, 1050, 275.00, 775.00, 73.8],       // Much cheaper than Resend
+      [2500001, null, 275.00, null, null],         // Contact sales - no savings
     ];
 
-    testCases.forEach(([volume, expectedResend, expectedFreeResend, expectedHosted, expectedSavingsAbs, expectedSavingsPct]) => {
+    testCases.forEach(([volume, expectedResend, expectedFreeResend, expectedSavingsAbs, expectedSavingsPct]) => {
       const result = comparePricing(volume, 0.00, 0.10);
 
       expect(result.resendCost).toBe(expectedResend);
       expect(result.freeResendCost).toBeCloseTo(expectedFreeResend, 2);
-      expect(result.hostedCost).toBeCloseTo(expectedHosted, 2);
 
       if (expectedSavingsAbs !== null) {
         expect(result.savingsAbs).toBeCloseTo(expectedSavingsAbs, 2);
@@ -284,16 +184,13 @@ describe('comparePricing', () => {
   it('should include correct plan information', () => {
     const result3k = comparePricing(3000);
     expect(result3k.resendPlan).toBe('Free');
-    expect(result3k.hostedTier.name).toBe('Hosted');
 
     const result50k = comparePricing(50000);
     expect(result50k.resendPlan).toBe('Pro');
-    expect(result50k.hostedTier.name).toBe('Hosted');
 
     const result3M = comparePricing(3000000);
     expect(result3M.resendPlan).toBe('Contact Sales');
     expect(result3M.resendNote).toContain('Custom pricing');
-    expect(result3M.hostedTier.name).toBe('Hosted');
   });
 });
 
@@ -333,11 +230,8 @@ describe('calculateSavings', () => {
 
     expect(result.resendCost).toBe(20);
     expect(result.freeResendCost).toBe(30.00); // $0 + $15 + $10 + $5 SES
-    expect(result.hostedCost).toBe(20.00); // $15 service fee + $5 SES
     expect(result.savingsAbs).toBeCloseTo(-10.00, 2); // Self-hosted more expensive
     expect(result.savingsPct).toBeCloseTo(-50.0, 1);
-    expect(result.hostedSavingsAbs).toBeCloseTo(0.00, 2); // Hosted same cost as Resend
-    expect(result.hostedSavingsPct).toBeCloseTo(0.0, 1);
   });
 
   it('should handle custom parameters', () => {
@@ -349,29 +243,8 @@ describe('calculateSavings', () => {
 
     expect(result.resendCost).toBe(35);
     expect(result.freeResendCost).toBe(30.00); // $0 + $15 + $10 + $5 SES
-    expect(result.hostedCost).toBe(20.00); // $15 service fee + $5 SES
     expect(result.savingsAbs).toBeCloseTo(5.00, 2);
     expect(result.savingsPct).toBeCloseTo(14.3, 1);
-    expect(result.hostedSavingsAbs).toBeCloseTo(15.00, 2);
-    expect(result.hostedSavingsPct).toBeCloseTo(42.9, 1);
-  });
-});
-
-describe('HOSTED_PRICING_TIERS', () => {
-  it('should have correct tier structure', () => {
-    expect(HOSTED_PRICING_TIERS).toHaveLength(1);
-
-    const [hosted] = HOSTED_PRICING_TIERS;
-
-    // Single hosted tier
-    expect(hosted.name).toBe('Hosted');
-    expect(hosted.monthlyFee).toBe(0); // Free for first 3000 emails
-    expect(hosted.includedEmails).toBe(3000);
-    expect(hosted.overageRate).toBe(15); // $15 flat fee after 3000 emails
-    expect(hosted.recommended).toBe(true);
-    expect(hosted.features).toContain('First 3,000 emails free');
-    expect(hosted.features).toContain('$15/month flat fee after 3,000 emails');
-    expect(hosted.features).toContain('Use your own SES keys');
   });
 });
 

@@ -230,7 +230,7 @@ describe("WaitlistSignup Component", () => {
       
       await waitFor(() => {
         expect(screen.getByText(/you're on the waitlist!/i)).toBeInTheDocument();
-        expect(screen.getByText(/we'll notify you when the hosted version becomes available/i)).toBeInTheDocument();
+        expect(screen.getByText(/we'll notify you if a hosted version becomes available/i)).toBeInTheDocument();
         expect(screen.getByText(/expected volume: 25,000 emails\/month/i)).toBeInTheDocument();
       });
     });
