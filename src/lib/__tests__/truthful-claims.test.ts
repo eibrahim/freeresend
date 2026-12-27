@@ -75,4 +75,14 @@ describe('truthful claims', () => {
     expect(page).toContain(`Platform fee: $${flatFee}, the software is free`);
     expect(page).toContain(`Hosting: $${hostingCost} a month, maintenance: $${maintenanceCost} a month`);
   });
+
+  it('gives the full address for the Resend SDK on the pricing page', () => {
+    expect(read('src/app/pricing/page.tsx')).toContain('Set RESEND_BASE_URL to https://your-freeresend-domain.com/api');
+  });
+
+  // The SDK sends content_type and content_id, and the route reads neither.
+  it('says in the README what the SDK loses with an attachment', () => {
+    expect(read('src/app/api/emails/route.ts')).not.toMatch(/content_type|content_id|contentId/);
+    expect(read('README.md')).toMatch(/`contentType` and `contentId`[^.]*lost/);
+  });
 });

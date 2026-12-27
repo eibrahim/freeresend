@@ -188,8 +188,8 @@ export default function PricingPage() {
                   Does it work with the Resend SDK?
                 </h3>
                 <p className="text-gray-600 text-sm">
-                  Yes, to send email. Set RESEND_BASE_URL to your own server, use your
-                  FreeResend API key, and give the recipients as a list and the sender as a plain address.
+                  Yes, to send email. Set RESEND_BASE_URL to https://your-freeresend-domain.com/api before
+                  your code loads the SDK, use your FreeResend API key, and give the recipients as a list and the sender as a plain address.
                   Every email goes out at once: scheduled sending and other parts of the Resend API are not included.
                 </p>
               </div>

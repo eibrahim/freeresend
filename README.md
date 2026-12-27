@@ -140,11 +140,12 @@ You can send email with the [Resend Node.js SDK](https://github.com/resend/resen
 
 - FreeResend reads only `from`, `to`, `cc`, `bcc`, `subject`, `html`, `text`, `attachments`, `replyTo` (`reply_to` in the direct API) and `tags`. It ignores everything else. An email goes out at once even with `scheduledAt`, and an idempotency key does not stop a second send.
 - It is stricter than Resend. Give `to`, `cc`, `bcc` and `replyTo` as arrays of plain addresses, `from` as an address without a name, and attachment content as Base64 text.
+- With the SDK, the `contentType` and `contentId` of an attachment are lost: the file arrives as `application/octet-stream`, and an inline image becomes a normal attachment. The direct API reads `contentType`, but no content id.
 - Leave `tags` out when you use the SDK: the SDK sends them as a list, and FreeResend refuses that. The direct API takes `tags` as an object, and drops them when the email has an attachment.
 
 ### Method 1: Environment Variable (Recommended)
 
-Set the `RESEND_BASE_URL` environment variable:
+Set the `RESEND_BASE_URL` environment variable before your code loads the SDK:
 
 ```bash
 export RESEND_BASE_URL="https://your-freeresend-domain.com/api"
