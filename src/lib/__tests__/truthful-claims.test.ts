@@ -62,7 +62,7 @@ describe('truthful claims', () => {
     const { sesCost, hostingCost, maintenanceCost, totalCost } = getFreeResendCostBreakdown(100000);
     const page = read('src/components/LandingPage.tsx');
     expect(page).toContain(
-      `100k emails/month: $${totalCost}. That is SES $${sesCost}, hosting $${hostingCost} and maintenance $${maintenanceCost}.`
+      `100k emails/month: about $${totalCost}. That is SES $${sesCost}, hosting $${hostingCost} and maintenance $${maintenanceCost}. AWS charges extra for attachment data.`
     );
     // Resend changes its prices, so the example names none.
     expect(page).not.toMatch(/\$\d+ with Resend|vs Resend/);
@@ -74,6 +74,7 @@ describe('truthful claims', () => {
     expect(page).toContain('SES Rate + Hosting + Maintenance + Platform Fee');
     expect(page).toContain(`Platform fee: $${flatFee}, the software is free`);
     expect(page).toContain(`Hosting: $${hostingCost} a month, maintenance: $${maintenanceCost} a month`);
+    expect(page).toContain('This is an estimate. AWS charges extra for attachment data.');
   });
 
   it('gives the full address for the Resend SDK on the pricing page', () => {
@@ -84,5 +85,6 @@ describe('truthful claims', () => {
   it('says in the README what the SDK loses with an attachment', () => {
     expect(read('src/app/api/emails/route.ts')).not.toMatch(/content_type|content_id|contentId/);
     expect(read('README.md')).toMatch(/`contentType` and `contentId`[^.]*lost/);
+    expect(read('README.md')).toMatch(/every attachment needs a `filename` and its `content` as Base64 text/);
   });
 });

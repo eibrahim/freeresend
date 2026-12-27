@@ -154,6 +154,7 @@ export default function PricingPage() {
                   Total Cost = (Volume ÷ 1,000) × SES Rate + Hosting + Maintenance + Platform Fee
                 </code>
                 <div className="text-xs text-gray-600 space-y-1">
+                  <div>This is an estimate. AWS charges extra for attachment data.</div>
                   <div>These are the defaults. The calculator above lets you change all of them.</div>
                   <div>• Platform fee: $0, the software is free</div>
                   <div>• SES Rate: $0.10 per 1,000 emails</div>

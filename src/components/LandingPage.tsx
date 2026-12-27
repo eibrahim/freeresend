@@ -308,8 +308,8 @@ export default function LandingPage() {
               <div className="bg-green-50 border border-green-200 rounded-lg p-4 text-sm">
                 <div className="font-semibold text-green-800 mb-1">Quick Example:</div>
                 <div className="text-green-700">
-                  100k emails/month: $35. That is SES $10, hosting $15 and
-                  maintenance $10.
+                  100k emails/month: about $35. That is SES $10, hosting $15 and
+                  maintenance $10. AWS charges extra for attachment data.
                 </div>
                 <Link
                   href="/pricing"

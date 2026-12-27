@@ -139,7 +139,7 @@ If you want automatic DNS record creation:
 You can send email with the [Resend Node.js SDK](https://github.com/resend/resend-node). Other parts of the Resend API are not included. Check your code before you switch:
 
 - FreeResend reads only `from`, `to`, `cc`, `bcc`, `subject`, `html`, `text`, `attachments`, `replyTo` (`reply_to` in the direct API) and `tags`. It ignores everything else. An email goes out at once even with `scheduledAt`, and an idempotency key does not stop a second send.
-- It is stricter than Resend. Give `to`, `cc`, `bcc` and `replyTo` as arrays of plain addresses, `from` as an address without a name, and attachment content as Base64 text.
+- It is stricter than Resend. Give `to`, `cc`, `bcc` and `replyTo` as arrays of plain addresses, and `from` as an address without a name. Also, every attachment needs a `filename` and its `content` as Base64 text; a `path` to a file on the web does not work.
 - With the SDK, the `contentType` and `contentId` of an attachment are lost: the file arrives as `application/octet-stream`, and an inline image becomes a normal attachment. The direct API reads `contentType`, but no content id.
 - Leave `tags` out when you use the SDK: the SDK sends them as a list, and FreeResend refuses that. The direct API takes `tags` as an object, and drops them when the email has an attachment.
 
