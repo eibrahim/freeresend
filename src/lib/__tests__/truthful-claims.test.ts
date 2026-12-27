@@ -68,8 +68,8 @@ describe('truthful claims', () => {
   it('names the costs that the calculator adds up on the pricing page', () => {
     const { flatFee, hostingCost, maintenanceCost } = getFreeResendCostBreakdown(100000);
     const page = read('src/app/pricing/page.tsx');
-    expect(flatFee).toBe(0);
-    expect(page).toContain('Software: free, no platform fee');
+    expect(page).toContain('SES Rate + Hosting + Maintenance + Platform Fee');
+    expect(page).toContain(`Platform fee: $${flatFee}, the software is free`);
     expect(page).toContain(`Hosting: $${hostingCost} a month, maintenance: $${maintenanceCost} a month`);
   });
 });
