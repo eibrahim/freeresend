@@ -179,7 +179,7 @@ export default function PricingPage() {
                 </h3>
                 <p className="text-gray-600 text-sm">
                   It depends on your volume. The software is free, and you pay AWS directly for Amazon SES.
-                  Hosting and upkeep are your costs too. Enter your volume above to compare.
+                  Hosting and upkeep are your costs too. Enter your volume above, and check the current price on resend.com.
                 </p>
               </div>
 
@@ -189,7 +189,8 @@ export default function PricingPage() {
                 </h3>
                 <p className="text-gray-600 text-sm">
                   Yes, to send email. Set RESEND_BASE_URL to your own server, use your
-                  FreeResend API key, and give the recipients as a list and the sender as a plain address. Other parts of the Resend API are not included.
+                  FreeResend API key, and give the recipients as a list and the sender as a plain address.
+                  Every email goes out at once: scheduled sending and other parts of the Resend API are not included.
                 </p>
               </div>
 

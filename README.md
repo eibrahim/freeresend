@@ -136,7 +136,7 @@ If you want automatic DNS record creation:
 
 ## Using FreeResend with Resend SDK
 
-You can send email with the [Resend Node.js SDK](https://github.com/resend/resend-node). Other parts of the Resend API are not included. FreeResend is also stricter: give `to` as an array, and `from` as an address without a name.
+You can send email with the [Resend Node.js SDK](https://github.com/resend/resend-node). Other parts of the Resend API are not included. Every email goes out at once, and a `scheduledAt` value is ignored. FreeResend is also stricter: give `to` as an array, and `from` as an address without a name.
 
 ### Method 1: Environment Variable (Recommended)
 

@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { calculateSavings, getFreeResendCostBreakdown } from '../pricing-calculator';
+import { getFreeResendCostBreakdown } from '../pricing-calculator';
 
 // Claims taken off the site because nothing supports them (ELI-4055).
 // The hosted version does not exist yet, so it has no price, no feature list and no SLA.
@@ -17,7 +17,7 @@ const removedClaims = [
 
 // Claims that the calculator or the API code contradicts, or that nothing supports.
 const contradictedClaims = [
-  // At 100k emails the calculator gives the same cost for both, and FreeResend has no platform fee.
+  // The software has no platform fee, but SES, hosting and upkeep cost money. The calculator adds them up.
   /\d+% (cost )?savings/i,
   /save hundreds/i,
   /how much (you can|you'll|you will) save/i,
@@ -59,10 +59,13 @@ describe('truthful claims', () => {
   });
 
   it('shows the calculator result in the homepage example', () => {
-    const { freeResendCost, resendCost } = calculateSavings({ volume: 100000 });
-    expect(read('src/components/LandingPage.tsx')).toContain(
-      `100k emails/month: $${freeResendCost} with FreeResend, $${resendCost} with Resend`
+    const { sesCost, hostingCost, maintenanceCost, totalCost } = getFreeResendCostBreakdown(100000);
+    const page = read('src/components/LandingPage.tsx');
+    expect(page).toContain(
+      `100k emails/month: $${totalCost}. That is SES $${sesCost}, hosting $${hostingCost} and maintenance $${maintenanceCost}.`
     );
+    // Resend changes its prices, so the example names none.
+    expect(page).not.toMatch(/\$\d+ with Resend|vs Resend/);
   });
 
   it('names the costs that the calculator adds up on the pricing page', () => {
