@@ -167,10 +167,10 @@ Essential configuration:
 
 ## Resend Compatibility
 
-FreeResend implements the same API contract as Resend:
+FreeResend accepts email from the Resend SDK. Other parts of the Resend API are not included:
 
 ```javascript
-// Just change the baseURL - everything else works the same
+// Set the baseURL to your server and use your FreeResend API key
 const resend = new Resend("your-api-key", {
   baseURL: "https://your-freeresend.com/api",
 });

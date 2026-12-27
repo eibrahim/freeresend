@@ -2,7 +2,7 @@
 
 **A self-hosted, open-source alternative to Resend for sending transactional emails.**
 
-FreeResend allows you to host your own email service using Amazon SES and optionally Digital Ocean for DNS management. It provides a Resend-compatible API so you can use it as a drop-in replacement.
+FreeResend allows you to host your own email service using Amazon SES and optionally Digital Ocean for DNS management. Its API follows Resend's, so you can send with the Resend SDK.
 
 > 📰 **Stay updated**: Get the latest frontend development insights delivered weekly with [**Frontend Weekly**](https://www.frontendweekly.co/) - curated by the author of FreeResend!
 
@@ -16,7 +16,7 @@ FreeResend allows you to host your own email service using Amazon SES and option
 
 ## Features
 
-- 🚀 **100% Resend-compatible** - True drop-in replacement using environment variables
+- 🚀 **Resend-style API** - Send email with the Resend SDK and your own server
 - 🏠 **Self-hosted** - Full control over your email infrastructure
 - 📧 **Amazon SES integration** - Reliable email delivery with DKIM support
 - 🌐 **Automatic DNS setup** - Integration with Digital Ocean for DNS record creation
@@ -136,7 +136,7 @@ If you want automatic DNS record creation:
 
 ## Using FreeResend with Resend SDK
 
-FreeResend is **100% compatible** with the [Resend Node.js SDK](https://github.com/resend/resend-node)!
+You can send email with the [Resend Node.js SDK](https://github.com/resend/resend-node). Other parts of the Resend API are not included. FreeResend is also stricter: give `to` as an array, and `from` as an address without a name.
 
 ### Method 1: Environment Variable (Recommended)
 
@@ -146,12 +146,12 @@ Set the `RESEND_BASE_URL` environment variable:
 export RESEND_BASE_URL="https://your-freeresend-domain.com/api"
 ```
 
-Then use Resend exactly as before:
+Then use the Resend SDK:
 
 ```javascript
 import { Resend } from "resend";
 
-// No changes needed - FreeResend API key works with Resend SDK!
+// Use your FreeResend API key here
 const resend = new Resend("your-freeresend-api-key");
 
 const { data, error } = await resend.emails.send({
@@ -419,7 +419,7 @@ MIT License - see LICENSE file for details.
 - 📨 **SES Request Helper**: Free [SES production access request draft helper](https://www.freeresend.com/tools/ses-production-request-helper) for a safe, public-data-only AWS support request
 - 🐛 **Issues**: Report bugs via [GitHub Issues](https://github.com/eibrahim/freeresend/issues)
 - 💡 **Feature Requests**: Suggest improvements via GitHub Issues
-- 🚀 **Professional Support**: Custom development and enterprise support available via [EliteCoders](https://elitecoders.co/)
+- 🚀 **Professional Support**: Custom development available via [EliteCoders](https://elitecoders.co/)
 
 ## Roadmap
 
@@ -442,7 +442,7 @@ FreeResend is built and maintained by **[Emad Ibrahim](https://x.com/eibrahim)**
 - 🐦 **Twitter**: [@eibrahim](https://x.com/eibrahim) - Follow for updates on FreeResend and web development insights
 - 📧 **Email**: [eibrahim@gmail.com](mailto:eibrahim@gmail.com)
 - 📰 **Newsletter**: [Frontend Weekly](https://www.frontendweekly.co/) - The best frontend development articles delivered weekly
-- 💼 **Professional Services**: Custom development and enterprise support via [EliteCoders](https://elitecoders.co/)
+- 💼 **Professional Services**: Custom development via [EliteCoders](https://elitecoders.co/)
 
 ### 🚀 **Need Custom Development?**
 

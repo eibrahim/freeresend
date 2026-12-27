@@ -6,16 +6,16 @@ import LaunchKitCta from '../../components/LaunchKitCta';
 
 export const metadata: Metadata = {
   title: 'Pricing Calculator - FreeResend',
-  description: 'Compare Resend vs FreeResend pricing for your email volume. See how much you can save with self-hosted email infrastructure.',
+  description: 'Compare Resend and FreeResend costs for your email volume. The FreeResend software is free. You pay Amazon SES, your hosting and your upkeep.',
   openGraph: {
     title: 'Pricing Calculator - FreeResend',
-    description: 'Compare Resend vs FreeResend pricing for your email volume. See how much you can save with self-hosted email infrastructure.',
+    description: 'Compare Resend and FreeResend costs for your email volume. The FreeResend software is free. You pay Amazon SES, your hosting and your upkeep.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Pricing Calculator - FreeResend',
-    description: 'Compare Resend vs FreeResend pricing for your email volume. See how much you can save with self-hosted email infrastructure.',
+    description: 'Compare Resend and FreeResend costs for your email volume. The FreeResend software is free. You pay Amazon SES, your hosting and your upkeep.',
   },
 };
 
@@ -29,8 +29,8 @@ export default function PricingPage() {
             Pricing <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Calculator</span>
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Compare Resend vs FreeResend costs for your email volume. 
-            See exactly how much you can save with self-hosted email infrastructure.
+            Compare Resend and FreeResend costs for your email volume.
+            The FreeResend software is free. You pay Amazon SES, your hosting and your upkeep.
           </p>
         </div>
 
@@ -52,10 +52,10 @@ export default function PricingPage() {
               <span className="text-2xl">💰</span>
             </div>
             <h3 className="text-xl font-semibold text-gray-900 mb-2">
-              Up to 85% Savings
+              No Platform Fee
             </h3>
             <p className="text-gray-600">
-              Pay Amazon SES rates instead of premium pricing. Save hundreds annually.
+              The software is free. You pay Amazon SES rates, your hosting and your upkeep.
             </p>
           </div>
 
@@ -64,10 +64,10 @@ export default function PricingPage() {
               <span className="text-2xl">⚡</span>
             </div>
             <h3 className="text-xl font-semibold text-gray-900 mb-2">
-              One-Line Migration
+              Resend-Style API
             </h3>
             <p className="text-gray-600">
-              Just update your environment variable. Zero code changes required.
+              Send email with the Resend SDK and your own server.
             </p>
           </div>
 
@@ -87,10 +87,10 @@ export default function PricingPage() {
         {/* CTA Section */}
         <div className="mt-16 text-center bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 text-white">
           <h2 className="text-3xl font-bold mb-4">
-            Ready to Start Saving?
+            Ready to Host It Yourself?
           </h2>
           <p className="text-xl text-blue-100 mb-6">
-            Get started with FreeResend in under 5 minutes
+            The software is free and open source
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
@@ -151,11 +151,12 @@ export default function PricingPage() {
               </h3>
               <div className="bg-gray-50 rounded-lg p-4">
                 <code className="text-sm text-gray-800 block mb-2">
-                  Total Cost = Flat Fee + (Volume ÷ 1,000) × SES Rate
+                  Total Cost = (Volume ÷ 1,000) × SES Rate + Hosting + Maintenance
                 </code>
                 <div className="text-xs text-gray-600 space-y-1">
-                  <div>• Flat Fee: $5/month (hosting & features)</div>
+                  <div>• Software: free, no platform fee</div>
                   <div>• SES Rate: $0.10 per 1,000 emails</div>
+                  <div>• Hosting: $15 a month, maintenance: $10 a month (change both above)</div>
                   <div>• Linear pricing (no tier jumps)</div>
                 </div>
               </div>
@@ -173,21 +174,21 @@ export default function PricingPage() {
             <div className="space-y-6">
               <div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  Why is FreeResend cheaper?
+                  Is FreeResend cheaper than Resend?
                 </h3>
                 <p className="text-gray-600 text-sm">
-                  FreeResend uses your own Amazon SES account, eliminating markup. 
-                  You pay AWS rates directly plus a small flat fee for the service.
+                  It depends on your volume. The software is free, and you pay AWS directly for Amazon SES.
+                  Hosting and upkeep are your costs too. Enter your volume above to compare.
                 </p>
               </div>
 
               <div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  Is it really 100% compatible?
+                  Does it work with the Resend SDK?
                 </h3>
                 <p className="text-gray-600 text-sm">
-                  Yes! Just change your RESEND_BASE_URL environment variable. 
-                  Your existing Resend SDK code works unchanged.
+                  Yes, to send email. Set RESEND_BASE_URL to your own server, use your
+                  FreeResend API key, and give the recipients as a list and the sender as a plain address. Other parts of the Resend API are not included.
                 </p>
               </div>
 
@@ -218,8 +219,7 @@ export default function PricingPage() {
                   What about support?
                 </h3>
                 <p className="text-gray-600 text-sm">
-                  FreeResend is open source with community support. 
-                  Enterprise support available through EliteCoders.
+                  FreeResend is open source with community support.
                 </p>
               </div>
 

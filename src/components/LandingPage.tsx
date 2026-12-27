@@ -27,7 +27,7 @@ export default function LandingPage() {
 
   const copyCodeSnippet = () => {
     navigator.clipboard.writeText(
-      `RESEND_BASE_URL="https://freeresend.com/api"`
+      `RESEND_BASE_URL="https://your-freeresend-domain.com/api"`
     );
     setCopiedCode(true);
     setTimeout(() => setCopiedCode(false), 2000);
@@ -125,8 +125,8 @@ export default function LandingPage() {
           </h2>
 
           <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-            100% API compatible • 85% cost savings • Complete control over your
-            email infrastructure
+            Free, open-source software • Resend-style API • Complete control over
+            your email infrastructure
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
@@ -257,7 +257,7 @@ export default function LandingPage() {
             <div className="bg-gray-900 rounded-lg p-6 text-left overflow-x-auto">
               <div className="flex items-center justify-between mb-4">
                 <span className="text-gray-400 text-sm">
-                  Migration is literally one line:
+                  Point the Resend SDK at your own server:
                 </span>
                 <button
                   onClick={copyCodeSnippet}
@@ -271,10 +271,10 @@ export default function LandingPage() {
                 </button>
               </div>
               <code className="text-green-400 font-mono text-sm block whitespace-nowrap">
-                RESEND_BASE_URL=&quot;https://freeresend.com/api&quot;
+                RESEND_BASE_URL=&quot;https://your-freeresend-domain.com/api&quot;
               </code>
               <p className="text-gray-400 text-sm mt-2">
-                That&apos;s it. Your existing Resend code works unchanged.
+                Then use your FreeResend API key. Give the recipients as a list and the sender as a plain address.
               </p>
             </div>
           </div>
@@ -289,8 +289,7 @@ export default function LandingPage() {
               Why Choose FreeResend?
             </h3>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Get all the benefits of premium email services without the premium
-              price tag
+              Run your own email service on your own Amazon SES account
             </p>
           </div>
 
@@ -300,16 +299,17 @@ export default function LandingPage() {
                 <DollarSign className="h-8 w-8 text-white" />
               </div>
               <h4 className="text-xl font-semibold text-gray-900 mb-4">
-                85% Cost Savings
+                No Platform Fee
               </h4>
               <p className="text-gray-600 leading-relaxed mb-4">
-                Pay Amazon SES rates ($0.10/1k emails) instead of premium
-                pricing. Save hundreds annually across multiple projects.
+                The software is free. You pay Amazon SES ($0.10/1k emails), your
+                hosting and your upkeep.
               </p>
               <div className="bg-green-50 border border-green-200 rounded-lg p-4 text-sm">
                 <div className="font-semibold text-green-800 mb-1">Quick Example:</div>
                 <div className="text-green-700">
-                  100k emails/month: <span className="font-semibold">$10</span> vs Resend&apos;s <span className="line-through">$100</span>
+                  100k emails/month: $35 with FreeResend, $35 with Resend. Our $35 is
+                  SES $10, hosting $15 and maintenance $10.
                 </div>
                 <Link
                   href="/pricing"
@@ -326,11 +326,11 @@ export default function LandingPage() {
                 <Code className="h-8 w-8 text-white" />
               </div>
               <h4 className="text-xl font-semibold text-gray-900 mb-4">
-                Drop-in Compatible
+                Resend-Style API
               </h4>
               <p className="text-gray-600 leading-relaxed mb-4">
-                100% API compatibility with Resend. Zero code changes required -
-                just update your environment variable.
+                Send email with the Resend SDK and your own server.
+                Other parts of the Resend API are not included.
               </p>
             </div>
 
@@ -339,11 +339,11 @@ export default function LandingPage() {
                 <Zap className="h-8 w-8 text-white" />
               </div>
               <h4 className="text-xl font-semibold text-gray-900 mb-4">
-                Lightning Setup
+                DNS Record Setup
               </h4>
               <p className="text-gray-600 leading-relaxed mb-4">
-                Auto-creates DNS records with Digital Ocean. From domain to
-                sending emails in under 60 seconds.
+                Creates the DNS records for your domain at Digital Ocean, or lists
+                them so that you can add them yourself.
               </p>
             </div>
           </div>
@@ -366,9 +366,9 @@ export default function LandingPage() {
             {[
               {
                 icon: <Shield className="h-6 w-6" />,
-                title: "Enterprise Security",
+                title: "Email Authentication",
                 description:
-                  "DKIM signing, SPF, DMARC, and full AWS security compliance",
+                  "DKIM signing, with SPF and DMARC records for your domain",
               },
               {
                 icon: <Globe className="h-6 w-6" />,
@@ -426,7 +426,7 @@ export default function LandingPage() {
               FreeResend vs. Premium Services
             </h3>
             <p className="text-lg text-gray-600">
-              Get the same features at a fraction of the cost
+              What changes when you host the service yourself
             </p>
           </div>
 
@@ -448,21 +448,6 @@ export default function LandingPage() {
                 </thead>
                 <tbody className="divide-y divide-gray-200">
                   {[
-                    {
-                      feature: "Cost per 1,000 emails",
-                      freeresend: "$0.10 (SES rates)",
-                      premium: "$1.00 - $2.00+",
-                    },
-                    {
-                      feature: "API Compatibility",
-                      freeresend: "100% Resend compatible",
-                      premium: "Proprietary APIs",
-                    },
-                    {
-                      feature: "Domain Setup Time",
-                      freeresend: "< 60 seconds (auto)",
-                      premium: "15+ minutes (manual)",
-                    },
                     {
                       feature: "Self-Hosted",
                       freeresend: "✓ Full control",

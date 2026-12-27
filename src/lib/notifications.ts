@@ -225,7 +225,7 @@ export async function sendWelcomeEmail(email: string, signupId: string): Promise
           </div>
 
           <div style="margin-top: 30px; padding: 20px; background: #ecfdf5; border-radius: 6px; border-left: 4px solid #10b981;">
-            <p style="margin: 0; color: #065f46;"><strong>💡 Pro tip:</strong> While you wait, check out our pricing calculator to see exactly how much you'll save compared to your current provider!</p>
+            <p style="margin: 0; color: #065f46;"><strong>💡 Pro tip:</strong> While you wait, check out our pricing calculator to compare the cost of self-hosting with Resend for your email volume.</p>
           </div>
         </div>
 
