@@ -170,10 +170,8 @@ Essential configuration:
 FreeResend accepts email from the Resend SDK. Other parts of the Resend API are not included:
 
 ```javascript
-// Set the baseURL to your server and use your FreeResend API key
-const resend = new Resend("your-api-key", {
-  baseURL: "https://your-freeresend.com/api",
-});
+// First set RESEND_BASE_URL="https://your-freeresend-domain.com/api" in the environment
+const resend = new Resend("your-freeresend-api-key");
 ```
 
 ## Future Enhancements
