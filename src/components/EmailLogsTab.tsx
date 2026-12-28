@@ -352,6 +352,7 @@ export default function EmailLogsTab() {
                     </span>
                     <div className="mt-1 bg-gray-50 p-4 rounded-lg max-h-64 overflow-y-auto">
                       <iframe
+                        sandbox=""
                         srcDoc={selectedEmail.html_content}
                         className="w-full h-48 border rounded"
                         title="Email HTML Content"
