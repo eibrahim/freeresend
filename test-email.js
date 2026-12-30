@@ -53,7 +53,7 @@ async function testDirectAPI() {
 
 // Test 2: Resend package compatibility
 async function testResendPackage() {
-  console.log("🧪 Testing Resend Package Compatibility...\n");
+  console.log("🧪 Testing a send with the Resend package...\n");
 
   try {
     // Set environment variable for Resend package to use FreeResend endpoint
@@ -72,13 +72,7 @@ async function testResendPackage() {
       html: `
         <h1>Amazing! 🎯</h1>
         <p>This email was sent using the <strong>Resend package</strong> pointing to <strong>FreeResend</strong>!</p>
-        <p>This proves FreeResend is a true drop-in replacement for Resend! 🔄</p>
-        <ul>
-          <li>✅ Same API interface</li>
-          <li>✅ Same package compatibility</li>
-          <li>✅ Same developer experience</li>
-          <li>✅ Zero code changes needed!</li>
-        </ul>
+        <p>A basic send works.</p>
         <hr>
         <p><small>Sent at: ${new Date().toISOString()}</small></p>
       `,
@@ -91,7 +85,7 @@ async function testResendPackage() {
     } else {
       console.log("✅ Resend Package Success!");
       console.log("📧 Email ID:", data.id);
-      console.log("🔄 Drop-in replacement working perfectly!");
+      console.log("A basic send with the Resend package works.");
     }
   } catch (error) {
     console.log("❌ Resend Package Error (maybe not installed?):");

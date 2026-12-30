@@ -47,7 +47,7 @@ const files = ['src', 'public']
   .flatMap((dir) => readdirSync(dir, { recursive: true, encoding: 'utf8' }).map((file) => join(dir, file)))
   .filter((file) => /\.(tsx?|json|html|md|txt|svg)$/.test(file) && !file.includes('__tests__') && statSync(file).isFile());
 
-const documents = ['README.md', 'PROJECT_SUMMARY.md'];
+const documents = ['README.md', 'PROJECT_SUMMARY.md', 'test-email.js'];
 
 describe('truthful claims', () => {
   it.each(removedClaims)('no user-facing file claims %s', (claim) => {
