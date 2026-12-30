@@ -29,6 +29,8 @@ const contradictedClaims = [
   // An API key can only send email here, and the input rules are stricter than Resend's.
   /100%[*\s]*(resend|api)?[\s-]*compatib/i,
   /drop-in/i,
+  // Only the send route takes the Resend SDK's key.
+  /### Email[^#]*\(Resend[- ]Compatible\)/i,
   /zero code changes|no changes needed|works unchanged|works the same|exactly as before/i,
   /one[- ]line migration|literally one line/i,
   // No setup time was measured, and DNS changes take longer.

@@ -91,9 +91,9 @@ src/
 - `POST /api/api-keys` - Create new key
 - `DELETE /api/api-keys/{id}` - Delete key
 
-### Email Operations (Resend Compatible)
+### Email Operations
 
-- `POST /api/emails` - Send email
+- `POST /api/emails` - Send email (works with the Resend SDK)
 - `GET /api/emails/logs` - Email history
 - `GET /api/emails/{id}` - Email details
 
