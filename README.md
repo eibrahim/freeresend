@@ -205,11 +205,11 @@ const response = await fetch("https://your-freeresend-domain.com/api/emails", {
 - `POST /api/api-keys` - Create new API key
 - `DELETE /api/api-keys/{id}` - Delete API key
 
-### Emails (Resend-compatible)
+### Emails
 
-- `POST /api/emails` - Send email
+- `POST /api/emails` - Send email (works with the Resend SDK)
 - `GET /api/emails/logs` - Get email logs
-- `GET /api/emails/{id}` - Get specific email
+- `GET /api/emails/{id}` - Get specific email (dashboard login, no API key)
 
 ### Webhooks
 
