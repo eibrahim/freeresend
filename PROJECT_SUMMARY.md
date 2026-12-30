@@ -2,7 +2,7 @@
 
 ## Overview
 
-FreeResend is a complete, self-hosted email service that provides a Resend-compatible API. Built with Next.js, it integrates with Amazon SES for email delivery and optionally with Digital Ocean for automatic DNS management.
+FreeResend is a complete, self-hosted email service that accepts email from the Resend SDK. Built with Next.js, it integrates with Amazon SES for email delivery and optionally with Digital Ocean for automatic DNS management.
 
 ## Architecture
 

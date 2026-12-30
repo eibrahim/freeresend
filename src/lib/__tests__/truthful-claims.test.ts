@@ -30,6 +30,7 @@ const contradictedClaims = [
   /100%[*\s]*(resend|api)?[\s-]*compatib/i,
   /drop-in/i,
   // Only the send route takes the Resend SDK's key.
+  /service compatible with Resend|provides a Resend-compatible API/i,
   /### Email[^#]*\(Resend[- ]Compatible\)/i,
   /zero code changes|no changes needed|works unchanged|works the same|exactly as before/i,
   /one[- ]line migration|literally one line/i,

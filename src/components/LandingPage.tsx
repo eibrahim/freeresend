@@ -526,7 +526,7 @@ export default function LandingPage() {
                 <h4 className="text-xl font-bold">FreeResend</h4>
               </div>
               <p className="text-gray-400">
-                Open-source, self-hosted email service compatible with Resend.
+                Open-source, self-hosted email service. Sends email with the Resend SDK.
               </p>
             </div>
 
