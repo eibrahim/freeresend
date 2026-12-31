@@ -26,7 +26,7 @@ describe('LandingPage', () => {
     expect(screen.getByText(/hosted version: not available yet/i)).toBeInTheDocument();
     expect(screen.queryByText(/50-85% savings/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/fully managed/i)).not.toBeInTheDocument();
-    expect(screen.getAllByText(/api compatible/i)).toHaveLength(1); // In the hero
+    expect(screen.queryByText(/api compatible/i)).not.toBeInTheDocument();
   });
 
   it('renders enhanced benefits section with pricing focus', () => {
@@ -72,7 +72,7 @@ describe('LandingPage', () => {
     
     // Check existing functionality
     expect(screen.getByText(/alternative to resend/i)).toBeInTheDocument();
-    expect(screen.getByText(/100% api compatible/i)).toBeInTheDocument();
+    expect(screen.getByText(/free, open-source software • resend-style api/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /view on github/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /view documentation/i })).toBeInTheDocument();
   });
